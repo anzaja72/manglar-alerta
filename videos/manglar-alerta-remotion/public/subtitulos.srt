@@ -1,0 +1,39 @@
+1
+00:00:00,240 --> 00:00:02,454
+¿Viste algo que amenaza el manglar?
+
+2
+00:00:04,240 --> 00:00:07,256
+Escanea el QR y abre Manglar Alerta.
+
+3
+00:00:08,740 --> 00:00:11,872
+Escoge qué viste. No necesitas una cuenta.
+
+4
+00:00:12,640 --> 00:00:16,260
+Agrega una foto. El celular registra la ubicación.
+
+5
+00:00:17,390 --> 00:00:20,719
+Si pierdes la conexión, el reporte queda guardado.
+
+6
+00:00:23,240 --> 00:00:26,314
+Al enviarse, recibes un código para seguirlo.
+
+7
+00:00:27,740 --> 00:00:30,395
+La CRA recibe el reporte en su mapa.
+
+8
+00:00:32,490 --> 00:00:35,680
+El equipo revisa la evidencia y la urgencia del caso.
+
+9
+00:00:37,840 --> 00:00:41,123
+Un revisor registra su decisión y puede responderte.
+
+10
+00:00:42,840 --> 00:00:45,343
+Manglar Alerta. Reporta lo que ves.

@@ -1,0 +1,4 @@
+project_id = "manglar-alerta"
+
+[functions.mcp-panel]
+verify_jwt = false

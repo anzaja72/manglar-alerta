@@ -1,0 +1,15 @@
+.DS_Store
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+.netlify/
+deploy-*.zip
+
+# Archivos de trabajo locales
+.claude/
+graphify-out/
+supabase/.temp/
+videos/manglar-alerta/
+videos/manglar-alerta-remotion/renders/manglar-alerta-comercial.mp4

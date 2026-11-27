@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Manglar Alerta — Guía de uso y funcionamiento</title>
+    <style>
+      @font-face {
+        font-family: Lato;
+        src: url("fonts/Lato-Regular.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: Lato;
+        src: url("fonts/Lato-Bold.ttf") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: Lato;
+        src: url("fonts/Lato-Black.ttf") format("truetype");
+        font-weight: 900;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: Lato;
+        src: url("fonts/Lato-Italic.ttf") format("truetype");
+        font-weight: 400;
+        font-style: italic;
+      }
+
+      :root {
+        --azul: #005f96;
+        --azul-profundo: #00466f;
+        --verde: #8fd400;
+        --amarillo: #edb512;
+        --tinta: #0b2a3c;
+        --suave: #3f5563;
+        --fondo: #f2f7fb;
+        --tinte: #e6f1f8;
+        --verde-tinte: #f0f9dc;
+        --verde-texto: #3e6b00;
+        --amarillo-tinte: #fdf4d3;
+        --amarillo-texto: #6b5200;
+        --borde: #c9dce8;
+      }
+
+      * { box-sizing: border-box; }
+
+      @page {
+        size: A4;
+        margin: 20mm 14mm 16mm;
+      }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        color: var(--tinta);
+        font-family: Lato, sans-serif;
+        font-size: 11pt;
+        line-height: 1.45;
+        background: #fff;
+      }
+
+      table.marco {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      table.marco > thead { display: table-header-group; }
+      table.marco > tfoot { display: table-footer-group; }
+      table.marco > thead td,
+      table.marco > tfoot td {
+        padding: 0;
+        border: 0;
+        background: #fff;
+      }
+      .cabecera {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 0 2mm;
+        margin: 0 0 4mm;
+        border-bottom: 3px solid transparent;
+        border-image: linear-gradient(90deg, var(--verde) 0 62%, var(--amarillo) 62% 100%) 1;
+      }
+      .cabecera img { height: 9mm; width: auto; }
+      .cabecera strong {
+        font-size: 9pt;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--azul);
+      }
+      .cabecera span {
+        margin-left: auto;
+        font-size: 8.5pt;
+        color: var(--suave);
+      }
+      .pie {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 2mm;
+        margin-top: 3mm;
+        font-size: 8pt;
+        color: var(--suave);
+        border-top: 3px solid transparent;
+        border-image: linear-gradient(90deg, var(--verde) 0 62%, var(--amarillo) 62% 100%) 1;
+      }
+
+      .caratula {
+        position: relative;
+        z-index: 2;
+        box-sizing: border-box;
+        margin: -20mm -14mm -16mm;
+        height: 297mm;
+        padding: 26mm 20mm 20mm;
+        background: var(--azul);
+        color: #fff;
+        page-break-after: always;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .caratula .franja,
+      .caratula .franja-pie {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 8px;
+        background: linear-gradient(90deg, var(--verde) 0 62%, var(--amarillo) 62% 100%);
+      }
+      .caratula .franja { top: 0; }
+      .caratula .franja-pie { bottom: 0; height: 6px; }
+      .caratula img { width: 34mm; height: auto; }
+      .caratula .marca {
+        margin: 8mm 0 0;
+        font-size: 28pt;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        line-height: 1;
+      }
+      .caratula .sub {
+        margin: 3mm 0 0;
+        font-size: 13pt;
+        font-weight: 400;
+      }
+      .caratula h1 {
+        margin: 28mm 0 0;
+        max-width: 140mm;
+        font-size: 32pt;
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+      }
+      .caratula .lead {
+        margin: 8mm 0 0;
+        max-width: 150mm;
+        font-size: 13pt;
+        line-height: 1.45;
+      }
+      .caratula .base {
+        margin-top: auto;
+        padding-top: 16mm;
+        font-size: 11pt;
+      }
+      .caratula .base strong { display: block; font-size: 12pt; }
+
+      main { position: relative; z-index: 2; }
+
+      h2 {
+        margin: 8mm 0 3mm;
+        padding-bottom: 1.5mm;
+        color: var(--azul);
+        font-size: 16pt;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        border-bottom: 3px solid var(--verde);
+        break-after: avoid;
+      }
+      h3 {
+        margin: 5mm 0 2mm;
+        color: var(--azul-profundo);
+        font-size: 12.5pt;
+        font-weight: 900;
+        break-after: avoid;
+      }
+      p { margin: 0 0 2.5mm; }
+      strong { font-weight: 700; }
+
+      ol.pasos {
+        margin: 2mm 0 4mm;
+        padding: 0;
+        list-style: none;
+        counter-reset: paso;
+      }
+      ol.pasos > li {
+        position: relative;
+        margin: 0 0 2.6mm;
+        padding: 0 0 0 9mm;
+        break-inside: avoid;
+      }
+      ol.pasos > li::before {
+        counter-increment: paso;
+        content: counter(paso);
+        position: absolute;
+        left: 0;
+        top: 0.3mm;
+        width: 6.2mm;
+        height: 6.2mm;
+        border-radius: 50%;
+        background: var(--azul);
+        color: #fff;
+        font-size: 8.5pt;
+        font-weight: 700;
+        line-height: 6.2mm;
+        text-align: center;
+      }
+
+      main table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 2mm 0 4mm;
+        font-size: 10pt;
+        break-inside: auto;
+      }
+      main thead { display: table-header-group; }
+      th {
+        background: var(--azul);
+        color: #fff;
+        font-weight: 700;
+        text-align: left;
+        padding: 2.2mm 2.6mm;
+      }
+      main table td {
+        padding: 2mm 2.6mm;
+        vertical-align: top;
+        border-bottom: 1px solid var(--borde);
+      }
+      main table tr { break-inside: avoid; }
+      main table tbody tr:nth-child(even) td { background: var(--tinte); }
+
+      .aviso {
+        margin: 3mm 0 4mm;
+        padding: 3mm 4mm;
+        border-radius: 2mm;
+        break-inside: avoid;
+      }
+      .aviso h3 { margin-top: 0; }
+      .aviso p:last-child { margin-bottom: 0; }
+      .aviso.conexion {
+        background: var(--amarillo-tinte);
+        border-left: 3px solid var(--amarillo);
+      }
+      .aviso.conexion h3 { color: var(--amarillo-texto); }
+      .aviso.registro {
+        background: var(--tinte);
+        border-left: 3px solid var(--azul);
+      }
+      .aviso.modelo {
+        background: var(--verde-tinte);
+        border-left: 3px solid var(--verde);
+      }
+      .aviso.modelo h3 { color: var(--verde-texto); }
+
+      .refs {
+        margin: -1mm 0 4mm;
+        color: var(--suave);
+        font-size: 8.5pt;
+        font-style: italic;
+      }
+
+      .intro {
+        margin-bottom: 4mm;
+        font-size: 11.5pt;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="caratula">
+      <div class="franja"></div>
+      <div class="franja-pie"></div>
+      <img src="../public/marca/logo_cra_blanco.png" alt="Corporación Autónoma Regional del Atlántico" />
+      <p class="marca">Manglar Alerta</p>
+      <p class="sub">Monitoreo ciudadano del manglar del Atlántico</p>
+      <h1>Guía de uso y funcionamiento</h1>
+      <p class="lead">La comunidad registra lo que observa. La CRA recibe el aviso, evalúa la evidencia y deja una decisión que se puede consultar con un código.</p>
+      <div class="base">
+        <strong>Corporación Autónoma Regional del Atlántico</strong>
+        Prototipo de ciencia ciudadana · ManglarHack Atlántico
+      </div>
+    </section>
+
+    <table class="marco">
+      <thead>
+        <tr>
+          <td>
+            <div class="cabecera">
+              <img src="../public/marca/logo_cra.svg" alt="" />
+              <strong>Manglar Alerta</strong>
+              <span>Guía de uso y funcionamiento</span>
+            </div>
+          </td>
+        </tr>
+      </thead>
+      <tfoot>
+        <tr>
+          <td>
+            <div class="pie">
+              <span>Corporación Autónoma Regional del Atlántico</span>
+              <span>Monitoreo ciudadano del manglar</span>
+            </div>
+          </td>
+        </tr>
+      </tfoot>
+      <tbody>
+        <tr>
+          <td>
+    <main>
+      <p class="intro">Manglar Alerta es un prototipo de ciencia ciudadana para monitorear amenazas y cambios en el manglar del Atlántico. La comunidad registra lo que observa desde el celular. Los revisores de la Corporación Autónoma Regional del Atlántico (CRA) reciben los reportes en un mapa, evalúan la evidencia y registran su decisión. La persona que reportó puede consultar el resultado con un código.</p>
+
+      <table>
+        <thead>
+          <tr><th>Módulo</th><th>Entrada</th><th>Quién lo usa</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Reporte ciudadano</td><td>/reportar</td><td>Comunidad, colegios, visitantes</td></tr>
+          <tr><td>Seguimiento</td><td>/seguimiento o /seguimiento/:codigo</td><td>Quien tenga el código de un reporte</td></tr>
+          <tr><td>Panel técnico</td><td>/panel</td><td>Revisores autorizados</td></tr>
+          <tr><td>Comparador satelital</td><td>Desde la ficha del reporte o /demo/comparador</td><td>Revisores y personas que consultan la demo</td></tr>
+        </tbody>
+      </table>
+
+      <h2>1. Reportar desde el celular</h2>
+      <ol class="pasos">
+        <li>Escanea un <strong>QR de acceso</strong> que apunte a /reportar o abre la ruta en el navegador. El formulario abre directamente, sin crear una cuenta. Los enlaces de puntos de acceso reconocidos pueden mostrar el nombre del sitio, como el Ecoparque Ciénaga de Mallorquín.</li>
+        <li>Permite el acceso a la ubicación. La aplicación empieza a buscar una lectura desde que se abre el formulario.</li>
+        <li>En <strong>¿Qué viste?</strong>, elige una categoría y toca <strong>Siguiente</strong>. Las opciones son aplicación de agroquímicos, tala de mangle o vegetación, desvío o taponamiento de aguas, contaminación, incendio o quema, caza de fauna, construcción ilegal, vertimiento de aguas servidas y otro cambio.</li>
+        <li>En <strong>Foto</strong>, toca <strong>Tomar foto</strong>. Revisa la imagen y cámbiala o quítala si hace falta. Puedes elegir <strong>Continuar sin foto</strong>. Cuando incluyes una imagen, el navegador la convierte en JPEG, elimina los metadatos originales y calcula una huella SHA-256 sobre el archivo procesado.</li>
+        <li>En <strong>Enviar</strong>, revisa la ubicación automática, el margen de precisión y la hora. El mapa muestra el punto donde estaba el dispositivo y un círculo que representa la precisión estimada. La aplicación intenta mejorar la lectura antes de enviar. Si el GPS está bloqueado o la lectura queda fuera de la zona habilitada de Atlántico, el envío requiere corregir la ubicación del dispositivo o sus permisos.</li>
+        <li>Si quieres, escribe una nota de hasta 500 caracteres y añade el código del colegio o grupo. El código admite de 3 a 20 letras, números o guiones. El formulario lo convierte a mayúsculas.</li>
+        <li>Toca <strong>Enviar reporte</strong>. Cuando el servidor confirma la recepción, la pantalla indica si el punto está dentro del manglar mapeado o a qué distancia aproximada quedó. Copia el código, guarda el QR o toca <strong>Ver el estado de mi reporte</strong>.</li>
+      </ol>
+      <aside class="aviso conexion">
+        <h3>Si se corta la conexión</h3>
+        <p>Con el formulario ya cargado y una lectura GPS disponible, el reporte se guarda en el navegador antes del intento de envío. La cola vuelve a intentar enviarlo cuando regresa la conexión, al abrir la aplicación y periódicamente mientras haya señal. También puedes tocar <strong>Reintentar ahora</strong>. El estado <strong>Guardado en tu celular</strong> indica que la CRA aún no confirmó la recepción. Un rechazo definitivo aparece con su motivo. Mantén el mismo navegador para acceder a los pendientes.</p>
+      </aside>
+      <aside class="aviso registro">
+        <h3>Qué se registra</h3>
+        <p>Categoría, punto, margen de precisión, hora de observación, hora de recepción y, si se suministran, foto, huella, nota y grupo. El flujo ciudadano funciona sin nombre, teléfono ni cuenta. El servidor usa un identificador aleatorio del navegador para controlar reintentos y considerar corroboraciones entre dispositivos.</p>
+      </aside>
+      <p class="refs">Formulario ciudadano · Cola de envío · Migración de reporte público</p>
+
+      <h2>2. Consultar fauna y flora en 3D</h2>
+      <ol class="pasos">
+        <li>En <strong>¿Qué viste?</strong>, elige <strong>Caza de fauna</strong> para explorar animales o <strong>Tala de mangle o vegetación</strong> para explorar plantas.</li>
+        <li>Toca una miniatura y arrastra el modelo para girarlo. Consulta el nombre común, el científico, los rasgos y, cuando aparecen en la ficha, el estado de conservación y los datos sobre hábitat e importancia ecológica.</li>
+        <li>Elige la especie que se parece a lo observado. También puedes tocar <strong>No estoy seguro</strong> y continuar. Si eliges una especie, el sistema incorpora su nombre a la nota que recibe el revisor.</li>
+        <li>En <strong>Foto</strong>, adjunta una imagen de lo observado si puedes. El revisor usa la foto y la nota del caso como evidencia. El catálogo 3D sirve de referencia visual para quien reporta.</li>
+      </ol>
+      <p>El selector incluye cinco GLB texturizados de Tripo AI optimizados para web. Corresponden a la lisa, el cangrejo azul, la iguana verde, el mapache cangrejero y el mangle rojo. Otras especies se ilustran con modelos generados en la aplicación. Si un GLB tarda o falla, el selector conserva la ilustración disponible. Al finalizar el reporte aparece también una tarjeta educativa de especies del manglar.</p>
+      <p class="refs">Catálogo y fichas · Selector · Visor</p>
+
+      <h2>3. Consultar el seguimiento</h2>
+      <ol class="pasos">
+        <li>Abre <strong>Consultar mis reportes</strong>, escanea el QR de seguimiento que se generó al enviar o entra a /seguimiento.</li>
+        <li>Escribe el código de diez caracteres. El QR abre directamente el enlace con ese código. En el navegador que hizo el envío, <strong>Mis reportes</strong> reúne los códigos guardados localmente.</li>
+        <li>Lee la línea de tiempo y, si el técnico escribió una nota, la <strong>Respuesta de la CRA</strong>. Los estados son <strong>Recibido</strong>, <strong>En revisión</strong>, <strong>Validado</strong> y <strong>No se pudo confirmar</strong>.</li>
+        <li>Si el reporte sigue en la cola de ese navegador, la pantalla indica que está pendiente de envío. Vuelve a consultar cuando se restablezca la conexión.</li>
+      </ol>
+      <p>El QR de acceso al formulario y el QR de seguimiento cumplen funciones distintas. El primero abre un formulario nuevo. El segundo permite consultar un reporte concreto y su respuesta, por lo que conviene compartirlo solo con quien necesita esa consulta.</p>
+      <p class="refs">Página de seguimiento · Pantalla de confirmación</p>
+
+      <h2>4. Ingresar al panel técnico</h2>
+      <ol class="pasos">
+        <li>Abre /panel e inicia sesión con el correo y la contraseña de una cuenta autorizada.</li>
+        <li>La aplicación verifica el rol de revisor en Supabase antes de cargar los datos. Si la verificación falla, el panel indica el problema y permite reintentar o cerrar sesión, según el caso.</li>
+        <li>Usa el menú lateral o las etapas del panel para pasar de la recepción a la validación y a los datos abiertos. La barra superior muestra el estado de conexión, un buscador y un acceso a los casos por revisar.</li>
+      </ol>
+      <table>
+        <thead>
+          <tr><th>Vista</th><th>Qué hacer</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Panel en vivo</strong></td><td>Revisa los contadores, el mapa y los últimos reportes. Abre un caso desde un marcador, una tarjeta o el aviso de entrada. La leyenda distingue prioridad y estados finales.</td></tr>
+          <tr><td><strong>Reportes ciudadanos</strong></td><td>Usa el buscador de la barra superior para localizar términos en categoría, nota o código de grupo. Filtra por estado, prioridad, categoría y grupo. Selecciona una fila para abrir su ficha.</td></tr>
+          <tr><td><strong>Alertas prioritarias</strong></td><td>Recorre los casos de prioridad alta ordenados por puntaje de criticidad. Abre el detalle para entender qué factores explican el orden.</td></tr>
+          <tr><td><strong>Validación en campo</strong></td><td>Revisa los casos <strong>Recibido</strong> y <strong>En revisión</strong>. La acción de la fila abre la ficha en el bloque de decisión.</td></tr>
+          <tr><td><strong>Capas INVEMAR</strong></td><td>Explora la capa de manglar y consulta su fuente. La vista indica que la zonificación específica de la CRA está pendiente de carga.</td></tr>
+          <tr><td><strong>Colegios y grupos</strong></td><td>Consulta totales, validados y fecha del último reporte por código. Toca un grupo para abrir su listado. Los registros de demostración se identifican en esta vista.</td></tr>
+          <tr><td><strong>Datos abiertos</strong></td><td>Descarga los registros validados en GeoJSON o CSV, o copia el enlace para QGIS.</td></tr>
+        </tbody>
+      </table>
+      <p>El panel consulta hasta 30 días de reportes. Supabase Realtime activa las actualizaciones cuando llegan cambios. Si el canal se desconecta, el panel consulta los datos cada 15 segundos mientras se reconecta.</p>
+      <p class="refs">Panel y navegación · Actualización en vivo · Acceso de revisores</p>
+
+      <h2>5. Evaluar un reporte y registrar la decisión</h2>
+      <ol class="pasos">
+        <li>Abre la <strong>Ficha del reporte</strong>. En el encabezado aparecen la categoría, el estado y la marca <strong>DEMO</strong> cuando corresponde.</li>
+        <li>Lee la <strong>Acción sugerida</strong>, el puntaje sobre 100 y el desglose de criticidad. Cada barra muestra cuánto aportó un criterio y la razón del aporte.</li>
+        <li>Revisa la <strong>Confianza</strong>, sus razones y los reportes cercanos de otros dispositivos. Consulta la zona de conservación y, si existen, los registros de biodiversidad cercanos derivados de GBIF. Las especies de la zona son contexto territorial.</li>
+        <li>Abre la foto si está disponible. <strong>Verificar integridad</strong> calcula el SHA-256 de la imagen almacenada y lo compara con el valor recibido con el reporte. La coincidencia acredita que los bytes del archivo coinciden con el registro.</li>
+        <li>Revisa la ubicación, la precisión, la hora de observación, la recepción y la nota de la persona. Usa <strong>Ver imagen satelital antes/después</strong> para explorar el entorno en dos fechas.</li>
+        <li>En <strong>Decisión del técnico</strong>, escribe una respuesta si corresponde y elige <strong>Marcar en revisión</strong>, <strong>Validar</strong> o <strong>No confirmado</strong>. El sistema conserva el cambio en el historial con la fecha y el revisor. Quien tiene el código puede consultar el estado y la respuesta.</li>
+      </ol>
+
+      <h3>Cómo se calculan criticidad y confianza</h3>
+      <aside class="aviso modelo">
+        <p>La <strong>criticidad</strong> expresa la urgencia del caso. La configuración inicial pondera la severidad de la amenaza (30 %), la prioridad de conservación (25 %), la biodiversidad (15 %), la recurrencia (15 %) y la inmediatez (15 %). Los umbrales iniciales son 65 para prioridad alta y 40 para media. El cruce de conservación usa la zonificación de la CRA cuando hay datos y usa como respaldo la cercanía al manglar de INVEMAR.</p>
+        <p>La <strong>confianza</strong> expresa el respaldo disponible. El cálculo considera foto con huella, precisión y origen de la ubicación, tiempo hasta el envío, proximidad al manglar, corroboraciones y, cuando existe un observador vinculado, su historial.</p>
+      </aside>
+      <table>
+        <thead>
+          <tr><th>Criticidad</th><th>Confianza</th><th>Acción sugerida</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Alta</td><td>60 o más</td><td>Operativo inmediato</td></tr>
+          <tr><td>Alta</td><td>Menor a 60</td><td>Verificar en campo con prioridad</td></tr>
+          <tr><td>Media</td><td>Cualquier valor</td><td>Programar verificación</td></tr>
+          <tr><td>Baja</td><td>Cualquier valor</td><td>Registrar y monitorear</td></tr>
+        </tbody>
+      </table>
+      <p>El panel recalcula la criticidad y la cantidad de corroboraciones al consultar el caso. La confianza y sus razones se guardan al recibir el reporte. La decisión formal la registra un revisor.</p>
+      <p class="refs">Ficha técnica de un caso · Criterios y umbrales · Verificación de evidencia</p>
+
+      <h2>6. Usar el asistente del panel</h2>
+      <ol class="pasos">
+        <li>Con una sesión de revisor, abre <strong>Asistente</strong>.</li>
+        <li>Usa una pregunta sugerida o escribe una consulta, por ejemplo «¿Cuáles son los tres reportes más urgentes?» o «¿Cómo se calcula la criticidad?».</li>
+        <li>Lee la respuesta y abre las fichas que el asistente cite para revisar los casos en contexto. Puedes iniciar una conversación nueva en el mismo panel.</li>
+        <li>Si el entorno carece de la configuración de NVIDIA o el servicio falla, continúa el trabajo desde el listado, los filtros y la ficha.</li>
+      </ol>
+      <p>El asistente usa NVIDIA Nemotron mediante una función de Supabase y opera en modo de lectura con los permisos del revisor. Sus herramientas resumen reportes, buscan casos, consultan un detalle y explican el modelo. El proveedor recibe los mensajes y los datos acotados que devuelven esas herramientas, incluidas las notas recortadas cuando se consultan detalles. Las fotos y los correos quedan fuera de esa integración.</p>
+      <p class="refs">Interfaz del asistente · Configuración y tratamiento de datos</p>
+
+      <h2>7. Consultar cartografía y comparar fechas</h2>
+      <ol class="pasos">
+        <li>En <strong>Capas INVEMAR</strong>, activa la capa de cobertura y cambia el mapa base según el contexto que necesitas.</li>
+        <li>En la ficha, abre <strong>Ver imagen satelital antes/después</strong> para centrar el análisis en el punto reportado. La ruta /demo/comparador abre un ejemplo centrado en la Ciénaga de Mallorquín.</li>
+        <li>Selecciona las dos fechas disponibles en Esri World Imagery Wayback. Desliza el separador para comparar ambas imágenes.</li>
+        <li>Usa la comparación como contexto territorial e histórico. La fecha de observación y la evidencia de campo se consultan en la ficha.</li>
+      </ol>
+      <p class="refs">Mapa base · Comparador Wayback</p>
+
+      <h2>8. Descargar observaciones validadas</h2>
+      <ol class="pasos">
+        <li>En el panel, abre <strong>Datos abiertos</strong>.</li>
+        <li>Elige <strong>Descargar GeoJSON</strong> para trabajar con geometrías en un SIG o <strong>Descargar CSV</strong> para analizar la tabla de reportes y las columnas de longitud y latitud.</li>
+        <li>Para consultar la capa en QGIS, copia el enlace del panel. En QGIS, elige <strong>Capa</strong>, <strong>Añadir capa vectorial</strong> y <strong>Protocolo HTTP</strong>. Pega la URL.</li>
+        <li>Verifica el número de observaciones indicado al terminar la descarga.</li>
+      </ol>
+      <p>La exportación incluye puntos de reportes validados y excluye los casos de demostración, aunque estén validados. Publica coordenadas y atributos del reporte, como categoría y fecha. Las notas, fotos, códigos de seguimiento e identificadores del dispositivo se mantienen fuera de la descarga.</p>
+      <p class="refs">Pantalla de datos abiertos · Consulta pública de exportación</p>
+
+      <h2>9. Componentes técnicos</h2>
+      <table>
+        <thead>
+          <tr><th>Componente</th><th>Función</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>React, TypeScript y Vite</td><td>Interfaz del formulario, seguimiento y escritorio de revisión</td></tr>
+          <tr><td>Leaflet y React Leaflet</td><td>Mapas, marcadores, capas y radios de precisión</td></tr>
+          <tr><td>Three.js y Tripo AI</td><td>Visor interactivo y modelos de referencia para fauna y flora</td></tr>
+          <tr><td>IndexedDB y almacenamiento local</td><td>Cola de envío, códigos recientes del navegador e identidad técnica del dispositivo</td></tr>
+          <tr><td>Supabase, PostgreSQL y PostGIS</td><td>Reglas de acceso, recepción, cálculo espacial, criticidad, estados e historial</td></tr>
+          <tr><td>Supabase Storage y Realtime</td><td>Custodia privada de imágenes y actualización del panel</td></tr>
+          <tr><td>Supabase Edge Functions y NVIDIA Nemotron</td><td>Asistente de lectura con las credenciales de la sesión del revisor</td></tr>
+          <tr><td>INVEMAR, GBIF y Esri Wayback</td><td>Cobertura de manglar, contexto de biodiversidad e imágenes históricas</td></tr>
+        </tbody>
+      </table>
+      <p>Para ejecutar el frontend, sigue la configuración del proyecto. La base necesita las migraciones correspondientes. El panel exige una cuenta de revisor y el asistente necesita su función desplegada y el secreto de NVIDIA configurado en Supabase.</p>
+      <p class="refs">Instalación local · Contrato de la aplicación</p>
+    </main>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>
